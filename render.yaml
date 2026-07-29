@@ -39,7 +39,11 @@ services:
     name: card-protocol-web
     env: node
     plan: free
-    buildCommand: npm ci && npm run web:build
+    # sdk:build has to run first - @card-protocol/sdk's compiled dist/ is
+    # gitignored (it's a build artifact), so a fresh clone doesn't have it
+    # until this generates it. Skipping this step fails with "Module not
+    # found: Can't resolve '@card-protocol/sdk'".
+    buildCommand: npm ci && npm run sdk:build && npm run web:build
     startCommand: npm run web:start
     healthCheckPath: /
     envVars:
@@ -75,7 +79,9 @@ services:
     name: card-protocol-keeper
     env: node
     plan: starter
-    buildCommand: npm ci && npm run keeper:build
+    # Same reason as the web service - the keeper imports @card-protocol/sdk
+    # too, so its dist/ has to be built before keeper:build runs.
+    buildCommand: npm ci && npm run sdk:build && npm run keeper:build
     startCommand: npm run keeper:start
     envVars:
       - key: NODE_VERSION
