@@ -6,22 +6,30 @@
 #   3. card-protocol-keeper-db - managed Postgres backing the keeper
 #
 # Smart contracts are NOT part of this blueprint - Render doesn't run a
-# blockchain. Deploy them once to your target testnet first:
+# blockchain. Deploy them first (already done for the live Robinhood Chain
+# deployment this defaults to):
 #
-#   npm run contracts:deploy:sepolia
+#   npm run contracts:deploy:robinhood
 #
 # That prints contract addresses and writes
-# packages/contracts/deployments/sepolia.json (public) and
-# sepolia.secret.json (dealer hash chain - keeper-only, never commit it).
+# packages/contracts/deployments/robinhood.json (public) and
+# robinhood.secret.json (dealer hash chain - keeper-only, never commit it).
 # Use those values to fill in every `sync: false` env var below via the
 # Render dashboard after creating this blueprint. See the root README for
-# the full walkthrough.
+# the full walkthrough, including how to get the hash-chain secret onto
+# the keeper worker via Render's Secret Files feature.
 #
 # To deploy: Render dashboard -> New -> Blueprint -> point at this repo.
 
 databases:
   - name: card-protocol-keeper-db
-    plan: starter
+    # Render retired the old starter/standard/pro Postgres plan names for
+    # new databases in favor of size-based ones. basic-256mb is the
+    # smallest paid tier - the keeper's data (a handful of rows per
+    # request) is nowhere near that limit. Swap to `free` instead if you'd
+    # rather test without cost first, but note free Postgres instances on
+    # Render expire after 30 days.
+    plan: basic-256mb
     databaseName: card_protocol_keeper
     user: card_protocol
 
@@ -38,13 +46,13 @@ services:
       - key: NODE_VERSION
         value: 20.16.0
       - key: NEXT_PUBLIC_CHAIN_ID
-        value: "11155111"
+        value: "4663"
       - key: NEXT_PUBLIC_CHAIN_NAME
-        value: Ethereum Sepolia
+        value: Robinhood Chain
       - key: NEXT_PUBLIC_RPC_URL
         sync: false
       - key: NEXT_PUBLIC_EXPLORER_URL
-        value: https://sepolia.etherscan.io
+        value: https://robinhoodchain.blockscout.com
       - key: NEXT_PUBLIC_CARD_ENTROPY_ADDRESS
         sync: false
       - key: NEXT_PUBLIC_CARD_TOKEN_ADDRESS
@@ -54,6 +62,8 @@ services:
       - key: NEXT_PUBLIC_DEMO_GAME_ADDRESS
         sync: false
       - key: NEXT_PUBLIC_DEALER_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_CARD_PONS_ADDRESS
         sync: false
       - key: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID
         sync: false
@@ -73,9 +83,9 @@ services:
       - key: RPC_URL
         sync: false
       - key: CHAIN_ID
-        value: "11155111"
+        value: "4663"
       - key: CHAIN_NAME
-        value: sepolia
+        value: robinhood
       - key: KEEPER_PRIVATE_KEY
         sync: false
       - key: CARD_ENTROPY_ADDRESS
