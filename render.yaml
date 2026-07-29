@@ -1,0 +1,92 @@
+# Render Blueprint for Card Protocol.
+#
+# Provisions:
+#   1. card-protocol-web     - the Next.js site (Home/Docs/Whitepaper/Roadmap/SDK/Staking)
+#   2. card-protocol-keeper  - the Dealer keeper background worker
+#   3. card-protocol-keeper-db - managed Postgres backing the keeper
+#
+# Smart contracts are NOT part of this blueprint - Render doesn't run a
+# blockchain. Deploy them once to your target testnet first:
+#
+#   npm run contracts:deploy:sepolia
+#
+# That prints contract addresses and writes
+# packages/contracts/deployments/sepolia.json (public) and
+# sepolia.secret.json (dealer hash chain - keeper-only, never commit it).
+# Use those values to fill in every `sync: false` env var below via the
+# Render dashboard after creating this blueprint. See the root README for
+# the full walkthrough.
+#
+# To deploy: Render dashboard -> New -> Blueprint -> point at this repo.
+
+databases:
+  - name: card-protocol-keeper-db
+    plan: starter
+    databaseName: card_protocol_keeper
+    user: card_protocol
+
+services:
+  # --- Website ---
+  - type: web
+    name: card-protocol-web
+    env: node
+    plan: free
+    buildCommand: npm ci && npm run web:build
+    startCommand: npm run web:start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 20.16.0
+      - key: NEXT_PUBLIC_CHAIN_ID
+        value: "11155111"
+      - key: NEXT_PUBLIC_CHAIN_NAME
+        value: Ethereum Sepolia
+      - key: NEXT_PUBLIC_RPC_URL
+        sync: false
+      - key: NEXT_PUBLIC_EXPLORER_URL
+        value: https://sepolia.etherscan.io
+      - key: NEXT_PUBLIC_CARD_ENTROPY_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_CARD_TOKEN_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_CARD_STAKING_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_DEMO_GAME_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_DEALER_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID
+        sync: false
+      - key: NEXT_PUBLIC_GITHUB_URL
+        sync: false
+
+  # --- Dealer keeper: watches CardEntropy, relays hash-chain reveals ---
+  - type: worker
+    name: card-protocol-keeper
+    env: node
+    plan: starter
+    buildCommand: npm ci && npm run keeper:build
+    startCommand: npm run keeper:start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.16.0
+      - key: RPC_URL
+        sync: false
+      - key: CHAIN_ID
+        value: "11155111"
+      - key: CHAIN_NAME
+        value: sepolia
+      - key: KEEPER_PRIVATE_KEY
+        sync: false
+      - key: CARD_ENTROPY_ADDRESS
+        sync: false
+      - key: DEALER_ADDRESS
+        sync: false
+      - key: DEALER_HASH_CHAIN_FILE
+        sync: false
+      - key: POLLING_INTERVAL_MS
+        value: "3000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: card-protocol-keeper-db
+          property: connectionString

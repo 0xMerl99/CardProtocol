@@ -1,0 +1,31 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# contracts
+packages/contracts/artifacts/
+packages/contracts/cache/
+packages/contracts/typechain-types/
+packages/contracts/coverage/
+packages/contracts/coverage.json
+# deployment output can contain a dealer's hash-chain secret - never commit it
+packages/contracts/deployments/
+
+# keeper
+packages/keeper/dist/
+
+# sdk
+packages/sdk/dist/
+
+# web (Next.js)
+apps/web/.next/
+apps/web/out/
+apps/web/build/
+
+# misc
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

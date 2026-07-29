@@ -1,0 +1,19 @@
+{
+  "name": "@card-protocol/sdk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript SDK for Card Protocol: request card draws/shuffles from CardEntropy, decode results, and generate/verify dealer hash chains.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

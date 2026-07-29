@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-black text-white antialiased;
+}
+
+::selection {
+  @apply bg-white/20 text-white;
+}
+
+.ruby-text {
+  @apply text-ruby-500;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-5xl px-6;
+}
+
+/* Hairline-grid card layout: a 1px gap of border color between cells
+   reads as a shared grid divider rather than individually-boxed cards. */
+.hairline-grid {
+  @apply grid gap-px overflow-hidden rounded-lg border border-gray-800/50 bg-gray-800/30;
+}
+
+.hairline-cell {
+  @apply h-full bg-black/40 p-6 transition-colors duration-200 hover:bg-black/60 sm:p-8;
+}
+
+.fade-up-delay-1 {
+  animation-delay: 80ms;
+}
+.fade-up-delay-2 {
+  animation-delay: 160ms;
+}
+.fade-up-delay-3 {
+  animation-delay: 240ms;
+}
+
+.prose-card :where(h2) {
+  @apply mt-10 mb-3 text-2xl font-semibold text-white;
+}
+
+.prose-card :where(h3) {
+  @apply mt-8 mb-2 text-lg font-semibold text-gray-100;
+}
+
+.prose-card :where(p) {
+  @apply mb-4 leading-relaxed text-gray-400;
+}
+
+.prose-card :where(ul) {
+  @apply mb-4 list-disc space-y-1.5 pl-6 text-gray-400;
+}
+
+.prose-card :where(code) {
+  @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-gray-200;
+}

@@ -1,0 +1,33 @@
+{
+  "name": "card-protocol",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Card Protocol - an onchain commit-reveal randomness oracle for verifiable card shuffling and drawing.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "contracts:compile": "npm run compile --workspace packages/contracts",
+    "contracts:test": "npm run test --workspace packages/contracts",
+    "contracts:node": "npm run node --workspace packages/contracts",
+    "contracts:deploy:local": "npm run deploy:local --workspace packages/contracts",
+    "contracts:deploy:sepolia": "npm run deploy:sepolia --workspace packages/contracts",
+    "contracts:deploy:robinhood": "npm run deploy:robinhood --workspace packages/contracts",
+    "sdk:build": "npm run build --workspace packages/sdk",
+    "keeper:build": "npm run build --workspace packages/keeper",
+    "keeper:dev": "npm run dev --workspace packages/keeper",
+    "keeper:start": "npm run start --workspace packages/keeper",
+    "web:dev": "npm run dev --workspace apps/web",
+    "web:build": "npm run build --workspace apps/web",
+    "web:start": "npm run start --workspace apps/web",
+    "build": "npm run contracts:compile && npm run sdk:build && npm run keeper:build && npm run web:build",
+    "test": "npm run contracts:test"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
