@@ -2,7 +2,9 @@ import type { Address } from "viem";
 import { cardEntropyAbi, cardStakingAbi, cardTokenAbi, demoCardGameAbi } from "@card-protocol/sdk";
 
 function envAddress(name: string): Address | undefined {
-  const value = process.env[name];
+  // .trim() guards against stray whitespace from pasting into a
+  // dashboard env var field (Render, etc.) - easy to pick up, easy to miss.
+  const value = process.env[name]?.trim();
   return value ? (value as Address) : undefined;
 }
 
