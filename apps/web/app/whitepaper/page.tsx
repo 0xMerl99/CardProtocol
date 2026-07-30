@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { CodeBlock } from "@/components/CodeBlock";
-import { FEE_ETH, REFUND_DELAY_SECONDS } from "@/lib/site";
+import { FEE_AMOUNT, GAS_TOKEN_SYMBOL, REFUND_DELAY_SECONDS } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Whitepaper | Card Protocol" };
 
@@ -67,7 +67,7 @@ export default function WhitepaperPage() {
 
         <h2>4. Who pays what</h2>
         <p>
-          Providers set their own per-request fee (the default dealer charges {FEE_ETH} ETH). Unrevealed requests are
+          Providers set their own per-request fee (the default dealer charges {FEE_AMOUNT} {GAS_TOKEN_SYMBOL}). Unrevealed requests are
           refundable to the requester after {REFUND_DELAY_SECONDS} seconds. Accrued fees are swept by a provider&apos;s
           fee recipient and can be routed into <code>CardStaking</code> for distribution to <strong>$CARD</strong>{" "}
           stakers.

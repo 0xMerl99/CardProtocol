@@ -15,7 +15,10 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/staking", label: "Staking", disabled: true },
 ];
 
-export const FEE_ETH = "0.000025";
+export const FEE_AMOUNT = "0.000025";
+// The chain's native gas token symbol - varies by chain (ETH, USDC on
+// Arc, etc.), so it's config-driven rather than hardcoded.
+export const GAS_TOKEN_SYMBOL = process.env.NEXT_PUBLIC_GAS_TOKEN_SYMBOL || "ETH";
 export const REFUND_DELAY_SECONDS = 90;
 export const REVEAL_LATENCY = "1-3 seconds";
 export const MAX_CARDS = 52;

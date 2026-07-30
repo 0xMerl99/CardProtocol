@@ -1,7 +1,7 @@
-import { CURRENT_CHAIN_NAME, FEE_ETH, MAX_CARDS, REVEAL_LATENCY } from "@/lib/site";
+import { CURRENT_CHAIN_NAME, FEE_AMOUNT, GAS_TOKEN_SYMBOL, MAX_CARDS, REVEAL_LATENCY } from "@/lib/site";
 
 const STATS = [
-  { value: FEE_ETH, unit: "ETH", label: "Cost per draw" },
+  { value: FEE_AMOUNT, unit: GAS_TOKEN_SYMBOL, label: "Cost per draw" },
   { value: `~${REVEAL_LATENCY.replace(" seconds", "")}`, unit: "seconds", label: "Time to reveal" },
   { value: String(MAX_CARDS), unit: "cards", label: "Full deck" },
   { value: CURRENT_CHAIN_NAME, unit: "network", label: "Where it's live" },

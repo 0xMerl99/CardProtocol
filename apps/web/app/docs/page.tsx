@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { CodeBlock } from "@/components/CodeBlock";
 import { cardEntropyAddress, cardStakingAddress, cardTokenAddress, defaultDealerAddress, demoGameAddress } from "@/lib/contracts";
-import { FEE_ETH, MAX_CARDS, REFUND_DELAY_SECONDS } from "@/lib/site";
+import { FEE_AMOUNT, GAS_TOKEN_SYMBOL, MAX_CARDS, REFUND_DELAY_SECONDS } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Docs | Card Protocol" };
 
@@ -108,7 +108,7 @@ export default function DocsPage() {
 
         <h2>Fees &amp; refunds</h2>
         <ul>
-          <li>Each provider sets its own fee via <code>setFee</code>; the default dealer charges {FEE_ETH} ETH.</li>
+          <li>Each provider sets its own fee via <code>setFee</code>; the default dealer charges {FEE_AMOUNT} {GAS_TOKEN_SYMBOL}.</li>
           <li>Payment must match the fee exactly - both over- and under-payment revert.</li>
           <li>
             If a request sits unrevealed for {REFUND_DELAY_SECONDS} seconds, the original requester can call{" "}

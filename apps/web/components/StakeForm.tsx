@@ -5,6 +5,7 @@ import { formatEther, parseEther } from "viem";
 import { useAccount, useReadContract, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { cardStakingAddress, cardStakingContract, cardTokenAddress, cardTokenContract } from "@/lib/contracts";
+import { GAS_TOKEN_SYMBOL } from "@/lib/site";
 
 function fmt(value?: bigint, digits = 4): string {
   if (value === undefined) return "-";
@@ -117,7 +118,7 @@ export function StakeForm() {
       <div className="rounded-lg border border-gray-800 space-y-4 p-6">
         <Stat label="Your $CARD balance" value={`${fmt(cardBalance.data)} CARD`} />
         <Stat label="Your staked balance" value={`${fmt(stakedBalance.data)} CARD`} />
-        <Stat label="Unclaimed rewards" value={`${fmt(earned.data)} ETH`} highlight />
+        <Stat label="Unclaimed rewards" value={`${fmt(earned.data)} ${GAS_TOKEN_SYMBOL}`} highlight />
         <Stat label="Total staked (protocol-wide)" value={`${fmt(totalStaked.data)} CARD`} />
       </div>
 

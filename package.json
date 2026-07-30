@@ -13,7 +13,7 @@
     "contracts:node": "npm run node --workspace packages/contracts",
     "contracts:deploy:local": "npm run deploy:local --workspace packages/contracts",
     "contracts:deploy:sepolia": "npm run deploy:sepolia --workspace packages/contracts",
-    "contracts:deploy:robinhood": "npm run deploy:robinhood --workspace packages/contracts",
+    "contracts:deploy:arc": "npm run deploy:arc --workspace packages/contracts",
     "sdk:build": "npm run build --workspace packages/sdk",
     "keeper:build": "npm run build --workspace packages/keeper",
     "keeper:dev": "npm run dev --workspace packages/keeper",

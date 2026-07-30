@@ -108,12 +108,13 @@ as the default dealer with a fresh 10,000-request hash chain, deploys
 `DemoCardGame`, and writes `packages/contracts/deployments/sepolia.json` /
 `sepolia.secret.json` the same way the local flow does.
 
-## Deploying to Robinhood Chain
+## Deploying to Arc
 
-Robinhood Chain (chain id `4663`) is the live production chain the original
-Dice Protocol runs on - **not a testnet**. Deploying here means real gas
-costs and a real, publicly-visible `$CARD` token and staking contract. Go in
-deliberately:
+Arc (chain id `5042`) is Circle's L1, live and production - **not a
+testnet**. Gas is paid in USDC (native 18 decimals - don't confuse this
+with the separate ERC-20 USDC interface's 6 decimals). Deploying here
+means real gas costs and a real, publicly-visible `$CARD` token and
+staking contract. Go in deliberately:
 
 - Fund a **dedicated deployer wallet** - don't reuse a wallet that holds
   funds you'd be upset to lose, and don't reuse this key anywhere else.
@@ -124,7 +125,7 @@ deliberately:
   ```bash
   cp packages/contracts/.env.example packages/contracts/.env
   # in your own editor, fill in:
-  #   ROBINHOOD_RPC_URL=https://rpc.mainnet.chain.robinhood.com  (or leave blank for the default)
+  #   ARC_RPC_URL=https://rpc.blockdaemon.mainnet.arc.io  (or leave blank for the default)
   #   DEPLOYER_PRIVATE_KEY=<your funded deployer wallet's key>
   ```
 
@@ -134,14 +135,18 @@ deliberately:
 - Then deploy:
 
   ```bash
-  npm run contracts:deploy:robinhood
+  npm run contracts:deploy:arc
   ```
 
 - Point `apps/web/.env.local` and `packages/keeper/.env` at
-  `NEXT_PUBLIC_CHAIN_ID=4663` / `CHAIN_ID=4663` (see the commented example
-  block in each `.env.example`). The site automatically drops its "testnet
-  demo" language once it detects a non-testnet chain id - see
+  `NEXT_PUBLIC_CHAIN_ID=5042` / `CHAIN_ID=5042`, and set
+  `NEXT_PUBLIC_GAS_TOKEN_SYMBOL=USDC` on the web app (see the commented
+  example block in each `.env.example`). The site automatically drops its
+  "testnet demo" language once it detects a non-testnet chain id - see
   `IS_TESTNET` in `apps/web/lib/site.ts`.
+- No public mainnet block explorer for Arc is confirmed yet - leave
+  `NEXT_PUBLIC_EXPLORER_URL` unset until there is one; the site shows
+  plain-text addresses instead of dead/wrong links in the meantime.
 - Consider whether you actually want a real token/staking deployment at
   all here - `CardToken`/`CardStaking` ship with illustrative demo
   economics (see the Whitepaper page), not audited or designed for real
@@ -177,9 +182,9 @@ deliberately:
 
 ## Configuring a different chain
 
-Nothing here is hardcoded to Sepolia. Robinhood Chain is already wired up as
-a `robinhood` network (see above); to point at any other EVM chain (another
-testnet, an L2, a private devnet):
+Nothing here is hardcoded to Sepolia. Arc is already wired up as an `arc`
+network (see above); to point at any other EVM chain (another testnet, an
+L2, a private devnet):
 
 - `packages/contracts/hardhat.config.ts` - add/edit a network entry
 - `packages/keeper/.env` - `RPC_URL`, `CHAIN_ID`, `CHAIN_NAME`

@@ -5,7 +5,7 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL || "";
-const ROBINHOOD_RPC_URL = process.env.ROBINHOOD_RPC_URL || "https://rpc.mainnet.chain.robinhood.com";
+const ARC_RPC_URL = process.env.ARC_RPC_URL || "https://rpc.blockdaemon.mainnet.arc.io";
 const DEPLOYER_PRIVATE_KEY = process.env.DEPLOYER_PRIVATE_KEY;
 const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY || "";
 
@@ -27,30 +27,36 @@ const config: HardhatUserConfig = {
       accounts: DEPLOYER_PRIVATE_KEY ? [DEPLOYER_PRIVATE_KEY] : [],
       chainId: 11155111,
     },
-    // Robinhood Chain (Arbitrum Nitro L2, chain id 4663) - this is a LIVE
-    // production chain, not a testnet. See the README's "Deploying to
-    // Robinhood Chain" section before pointing DEPLOYER_PRIVATE_KEY at a
-    // funded wallet and running `npm run contracts:deploy:robinhood`.
-    robinhood: {
-      url: ROBINHOOD_RPC_URL,
+    // Arc (Circle's L1, chain id 5042) - this is a LIVE production chain,
+    // not a testnet. Native gas is USDC (18 decimals at the native/gas
+    // level; the separate ERC-20 USDC interface uses 6 - don't mix the
+    // two up when reading balances). See the README's "Deploying to Arc"
+    // section before pointing DEPLOYER_PRIVATE_KEY at a funded wallet and
+    // running `npm run contracts:deploy:arc`.
+    arc: {
+      url: ARC_RPC_URL,
       accounts: DEPLOYER_PRIVATE_KEY ? [DEPLOYER_PRIVATE_KEY] : [],
-      chainId: 4663,
+      chainId: 5042,
     },
   },
   etherscan: {
     apiKey: {
       sepolia: ETHERSCAN_API_KEY,
-      // Blockscout doesn't check this value, but hardhat-verify requires
-      // a non-empty string to be present for every configured network.
-      robinhood: "blockscout-does-not-require-a-key",
+      // Blockscout-compatible explorers don't check this value, but
+      // hardhat-verify requires a non-empty string for every network.
+      arc: "blockscout-does-not-require-a-key",
     },
     customChains: [
       {
-        network: "robinhood",
-        chainId: 4663,
+        network: "arc",
+        chainId: 5042,
         urls: {
-          apiURL: "https://robinhoodchain.blockscout.com/api",
-          browserURL: "https://robinhoodchain.blockscout.com",
+          // NOTE: this is Arc's *testnet* explorer API, confirmed working
+          // for the Blockscout-compatible verify endpoint. No public
+          // mainnet explorer URL is confirmed yet - update both urls here
+          // once you have the real mainnet explorer.
+          apiURL: "https://testnet.arcscan.app/api",
+          browserURL: "https://testnet.arcscan.app",
         },
       },
     ],

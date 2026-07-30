@@ -6,14 +6,13 @@
 #   3. card-protocol-keeper-db - managed Postgres backing the keeper
 #
 # Smart contracts are NOT part of this blueprint - Render doesn't run a
-# blockchain. Deploy them first (already done for the live Robinhood Chain
-# deployment this defaults to):
+# blockchain. Deploy them first:
 #
-#   npm run contracts:deploy:robinhood
+#   npm run contracts:deploy:arc
 #
 # That prints contract addresses and writes
-# packages/contracts/deployments/robinhood.json (public) and
-# robinhood.secret.json (dealer hash chain - keeper-only, never commit it).
+# packages/contracts/deployments/arc.json (public) and
+# arc.secret.json (dealer hash chain - keeper-only, never commit it).
 # Use those values to fill in every `sync: false` env var below via the
 # Render dashboard after creating this blueprint. See the root README for
 # the full walkthrough, including how to get the hash-chain secret onto
@@ -50,13 +49,18 @@ services:
       - key: NODE_VERSION
         value: 20.16.0
       - key: NEXT_PUBLIC_CHAIN_ID
-        value: "4663"
+        value: "5042"
       - key: NEXT_PUBLIC_CHAIN_NAME
-        value: Robinhood Chain
+        value: Arc
+      - key: NEXT_PUBLIC_GAS_TOKEN_SYMBOL
+        value: USDC
       - key: NEXT_PUBLIC_RPC_URL
         sync: false
       - key: NEXT_PUBLIC_EXPLORER_URL
-        value: https://robinhoodchain.blockscout.com
+        # No confirmed public mainnet block explorer for Arc yet - leave
+        # unset until there is one. The site handles this gracefully
+        # (plain text addresses instead of dead/wrong links).
+        sync: false
       - key: NEXT_PUBLIC_CARD_ENTROPY_ADDRESS
         sync: false
       - key: NEXT_PUBLIC_CARD_TOKEN_ADDRESS
@@ -89,9 +93,9 @@ services:
       - key: RPC_URL
         sync: false
       - key: CHAIN_ID
-        value: "4663"
+        value: "5042"
       - key: CHAIN_NAME
-        value: robinhood
+        value: arc
       - key: KEEPER_PRIVATE_KEY
         sync: false
       - key: CARD_ENTROPY_ADDRESS
